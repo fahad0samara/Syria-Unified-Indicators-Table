@@ -34,14 +34,14 @@ a{color:#7a4d12;direction:ltr;unicode-bidi:embed;overflow-wrap:anywhere}
 .conf.c-exact{color:#2e5c2e}.conf.c-rounded{color:#6b5a1e}.conf.c-derived{color:#7a4d12}.conf.c-unverified{color:#a11f1f}
 .conf.f-verified{color:#14532d}.conf.f-derived{color:#7a4d12}.conf.f-suspect,.conf.f-suspect-derived{color:#9a5b00}
 .conf.f-different{color:#5b4a8a}.conf.f-excluded{color:#a11f1f}
-.legend{border-bottom:1px solid #c9bfa9;padding:12px 0 4px;font-size:13.5px}
+.legend{border-bottom:1px solid #c9bfa9;padding:4px 0;font-size:13.5px}.legend summary{cursor:pointer;min-height:44px;padding:10px 0;color:#1d1a14}.legend summary:hover{color:#7a4d12}.legend summary h2{display:inline}.legend-hint{color:#5c5546;font-size:13px}.legend[open]{padding-bottom:4px}.legend[open] .grid{margin-top:6px}
 .legend h2{font-size:15px;margin:0 0 8px}
 .legend .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px}
 .legend p{margin:0 0 8px;color:#3d382e}.legend b{color:#1d1a14}
 .state{border-top:2px solid #1d1a14;border-bottom:1px solid #c9bfa9;padding:18px 0;margin:18px 0;max-width:760px}
 .state h2{font-size:18px;margin:0 0 6px}.state p{margin:0 0 12px;color:#3d382e}
 .state-error{border-top-color:#a11f1f}
-.note{margin-top:22px;font-size:14.5px;color:#3d382e;border-top:1px solid #c9bfa9;padding-top:14px;max-width:820px}main>.note:first-child{border-top:0;padding-top:0;font-size:13.5px;color:#5c5546}
+.note{margin-top:22px;font-size:14.5px;color:#3d382e;border-top:1px solid #c9bfa9;padding-top:14px;max-width:820px}
 @media(max-width:720px){
  main{padding:20px 14px 44px} .wrap{overflow:visible}
  table{min-width:0} table,thead,tbody,tr,td{display:block;width:100%} thead{display:none}
@@ -54,16 +54,15 @@ a{color:#7a4d12;direction:ltr;unicode-bidi:embed;overflow-wrap:anywhere}
 @media(min-width:960px){.wrap{overflow:visible}}@media(max-width:959px){thead{position:static}}
 @media print{.filters{display:none}main{max-width:none;padding:0}table{min-width:0;font-size:11px}thead{position:static}tr{break-inside:avoid}.wrap{overflow:visible}}
 </style></head><body><main>
-<p class="note" style="margin:0 0 4px">جدول تجريبي للتجربة المشتركة — الأرقام منشورة أصلاً بمصادرها، وهون مجمعة بشكل واحد.</p>
 <h1>كل رقم، بفترته ومصدره.<br>وما منجمع اللي ما بيجتمع.</h1>
-<p class="lede">هاد جدول واحد بيحط أرقام مرصد المعابر البرية جنب أرقام سلة الغذاء مقابل الأجر، بنفس الأعمدة الستة. الغرض مو مقارنة المشروعين ببعض، الغرض إنو أي رقم ينقرأ مع فترته وناشره ورابطه ودرجة الثقة فيه — قبل ما حدا يستعمله.</p>
+<p class="lede">جدول تجريبي للتجربة المشتركة — الأرقام منشورة أصلاً بمصادرها، وهون مجمعة بشكل واحد. هاد جدول واحد بيحط أرقام مرصد المعابر البرية جنب أرقام سلة الغذاء مقابل الأجر، بنفس الأعمدة الستة. الغرض مو مقارنة المشروعين ببعض، الغرض إنو أي رقم ينقرأ مع فترته وناشره ورابطه ودرجة الثقة فيه — قبل ما حدا يستعمله.</p>
 <div class="rules">
 <div><b>بلا جمع</b> — فترات مختلفة ما بتتجمع ولا بتتطرح من بعضها.</div>
 <div><b>بلا نسبة نمو</b> — ما في رقم عنواني ولا مؤشر مركّب هون.</div>
 <div><b>الأوسمة مو درجة وحدة</b> — وسم المعابر غير وسم السلة، والفلتر فاصلهم، فما بيندمج «دقيق» معابر غير مدقّق مع «موثّق» سلة.</div>
 <div><b>الأحمر لا يُستخدم</b> — غير موثّق أو مستبعد، ومحطوط ليبين ليش.</div>
 </div>
-<section class="legend" aria-label="شرح أوسمة الثقة"><h2>شو يعني كل وسم؟</h2><div class="grid">
+<details class="legend"><summary><h2>شو يعني كل وسم؟</h2> <span class="legend-hint">شرح أوسمة الثقة كاملاً، افتحه قبل ما تستعمل أي رقم</span></summary><div class="grid">
 <p><b>دقيق كما نُشر (معابر — غير مدقّق مستقلاً):</b> الرقم نُشر مفصّلاً كما هو؛ ما حدا دقّقه مستقلاً، فمو «موثّق».</p>
 <p><b>مدوّر كما نُشر (معابر):</b> الرقم نُشر مدوّراً/تقريبياً، وبيضل هيك بلا إعادة تدقيق.</p>
 <p><b>مشتق حسابياً من أرقام مدوّرة — مو منشور (معابر):</b> حسابنا نحنا من أرقام منشورة مدوّرة، مو رقم نشرته الهيئة باسمه.</p>
@@ -74,7 +73,7 @@ a{color:#7a4d12;direction:ltr;unicode-bidi:embed;overflow-wrap:anywhere}
 <p><b>مشتق حسابياً + حذر ترحيل مكوّن الغذاء (سلة):</b> أيام العمل (17.3 و26.8) ونسب التغطية (47% و48%) مشتقة من مكوّن الغذاء أو السلة الكاملة اللي بتشمله، فوارثة الشك: إذا كان غذاء تموز الحقيقي غير هيك، الأيام بتتحرك معه والتغطية بالعكس.</p>
 <p><b>سلة/تعريف مختلف — لا يُقارن بسلة WFP:</b> سلة JMMI/SMEB لأسرة من ستة (وسيط)، وخط الفقر المدقع عند SCPR تعريف تالت؛ تنيناتهم مو سلة WFP/MEB لأسرة من خمسة، وما بيندمجوا معها ولا بينعمل منهم متوسط.</p>
 <p><b>مستبعد: كسر غير مفسّر بالسلة — لا يُقارن (سلة):</b> استبعاد أيلول 2026 بيخص سلة أيلول بس، مو الحد الأدنى بنفس الشهر.</p>
-</div></section>
+</div></details>
 <div class="filters"><div class="row" role="group" aria-label="فلترة">
 <button data-f="all" aria-pressed="true">الكل (84)</button>
 <button data-f="crossings" aria-pressed="false">معابر برية (58)</button>
