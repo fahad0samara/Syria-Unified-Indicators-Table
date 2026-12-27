@@ -2,10 +2,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>جدول موحّد تجريبي: معابر برية وسلة غذاء</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f1e7;color:#1d1a14;font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65}
+*{box-sizing:border-box}::selection{background:#e8dcc0;color:#1d1a14}input{caret-color:#7a4d12}input::placeholder{color:#5c5546;opacity:1}body{margin:0;background:#f6f1e7;color:#1d1a14;font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65}
 main{max-width:1180px;margin:auto;padding:28px 20px 56px}
-h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,4.5vw,44px);line-height:1.25;margin:6px 0 10px}
-.lede{max-width:760px;font-size:17px;color:#3d382e;margin:0 0 18px}
+h1{text-wrap:balance;font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,4.5vw,44px);line-height:1.25;margin:6px 0 10px}
+.lede{text-wrap:pretty;max-width:760px;font-size:17px;color:#3d382e;margin:0 0 18px}
 .rules{border-top:3px solid #1d1a14;border-bottom:1px solid #c9bfa9;padding:12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 24px;font-size:14.5px}
 .rules b{color:#8a5a1d}
 .filters{position:sticky;top:0;background:#f6f1e7;padding:16px 0 12px;z-index:5;border-bottom:1px solid #c9bfa9}
@@ -18,17 +18,17 @@ a{transition:color .18s ease}a:hover{color:#4d3007;text-decoration-thickness:2px
 button[aria-pressed=true]{background:#1d1a14;color:#f6f1e7;border-color:#1d1a14}
 input{border-radius:8px;cursor:text;min-width:min(240px,100%)}
 #count{font-size:14px;color:#5c5546;margin-inline-start:auto}
-.wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:15px;background:#fffdf7;font-variant-numeric:tabular-nums}
-td a{display:inline-flex;align-items:center;min-height:44px}
+.wrap{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:#c9bfa9 #f6f1e7}
+table{width:100%;min-width:880px;table-layout:fixed;border-collapse:collapse;font-size:15px;background:#fffdf7;font-variant-numeric:tabular-nums}
+td a{display:inline-flex;align-items:center;min-height:44px;font-size:14.5px}
 :focus-visible{outline:3px solid #7a4d12;outline-offset:2px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-th{text-align:right;font-size:13.5px;color:#f6f1e7;background:#2c2820;padding:11px 12px;white-space:nowrap}
-td{padding:11px 12px;border-bottom:1px solid #e3dac7;vertical-align:top}
-tr:hover td{background:#faf4e6}
-.num{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+thead{position:sticky;top:var(--fh,0px);z-index:4}th{text-align:right;font-size:13.5px;color:#f6f1e7;background:#2c2820;padding:11px 12px;white-space:nowrap;box-shadow:inset 0 -1px 0 #2c2820}
+td{padding:11px 12px;border-bottom:1px solid #e3dac7;vertical-align:top;overflow-wrap:break-word}
+tr:hover td,tr:focus-within td{background:#faf4e6}
+.num{font-weight:700;font-variant-numeric:tabular-nums}
 a{color:#7a4d12;direction:ltr;unicode-bidi:embed;overflow-wrap:anywhere}
-.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;margin-inline-end:7px;vertical-align:1px}
+.tag{white-space:nowrap;display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;margin-inline-end:7px;vertical-align:1px}
 .tag.crossings{background:#e4ecdf;color:#33512a}.tag.food{background:#f3e2c7;color:#7a4d12}
 .conf{font-size:13.5px;font-weight:600}
 .conf.c-exact{color:#2e5c2e}.conf.c-rounded{color:#6b5a1e}.conf.c-derived{color:#7a4d12}.conf.c-unverified{color:#a11f1f}
@@ -41,15 +41,18 @@ a{color:#7a4d12;direction:ltr;unicode-bidi:embed;overflow-wrap:anywhere}
 .state{border-top:2px solid #1d1a14;border-bottom:1px solid #c9bfa9;padding:18px 0;margin:18px 0;max-width:760px}
 .state h2{font-size:18px;margin:0 0 6px}.state p{margin:0 0 12px;color:#3d382e}
 .state-error{border-top-color:#a11f1f}
-.note{margin-top:22px;font-size:14.5px;color:#3d382e;border-inline-start:3px solid #c9bfa9;padding-inline-start:14px;max-width:820px}
+.note{margin-top:22px;font-size:14.5px;color:#3d382e;border-top:1px solid #c9bfa9;padding-top:14px;max-width:820px}main>.note:first-child{border-top:0;padding-top:0;font-size:13.5px;color:#5c5546}
 @media(max-width:720px){
  main{padding:20px 14px 44px} .wrap{overflow:visible}
- table,thead,tbody,tr,td{display:block;width:100%} thead{display:none}
+ table{min-width:0} table,thead,tbody,tr,td{display:block;width:100%} thead{display:none}
  tr{background:transparent;border-top:2px solid #1d1a14;margin:0;padding:8px 0 14px}
- td{border-bottom:1px dashed #e3dac7;padding:8px 0;display:grid;grid-template-columns:104px 1fr;gap:10px}
- td:last-child{border-bottom:0} td::before{content:attr(data-l);font-size:12.5px;font-weight:700;color:#8a5a1d}
- .num{white-space:normal} #count{margin-inline-start:0;width:100%}
+ td{position:relative;border-bottom:1px dashed #e3dac7;padding:8px 0;padding-inline-start:106px;min-height:44px}
+ td:last-child{border-bottom:0} td::before{content:attr(data-l);position:absolute;inset-inline-start:0;top:10px;width:96px;font-size:12.5px;font-weight:700;color:#8a5a1d}
+ .filters .row button{flex:1 1 30%} .filters select,.filters input{flex:1 1 100%;min-width:0}
+ #count{margin-inline-start:0;width:100%}
 }
+@media(min-width:960px){.wrap{overflow:visible}}@media(max-width:959px){thead{position:static}}
+@media print{.filters{display:none}main{max-width:none;padding:0}table{min-width:0;font-size:11px}thead{position:static}tr{break-inside:avoid}.wrap{overflow:visible}}
 </style></head><body><main>
 <p class="note" style="margin:0 0 4px">جدول تجريبي للتجربة المشتركة — الأرقام منشورة أصلاً بمصادرها، وهون مجمعة بشكل واحد.</p>
 <h1>كل رقم، بفترته ومصدره.<br>وما منجمع اللي ما بيجتمع.</h1>
@@ -92,7 +95,7 @@ a{color:#7a4d12;direction:ltr;unicode-bidi:embed;overflow-wrap:anywhere}
 <input id="q" type="search" aria-label="بحث في الجدول" placeholder="دوّر: نصيب، WFP، ترانزيت…">
 <span id="count" aria-live="polite"></span></div></div>
 <noscript><div class="state state-error" role="alert"><h2>الفلترة ما بتشتغل بلا جافاسكربت</h2><p>الجدول تحت معروض كاملاً بلا فلترة. فعّل الجافاسكربت إذا بدك تفلتر أو تدوّر، أو اقرأ الصفوف متل ما هي — كل رقم بفترته ومصدره ووسمه.</p></div></noscript>
-<div class="wrap"><table><caption class="sr-only">أرقام المعابر البرية وسلة الغذاء والأجر بفتراتها ومصادرها وأوسمة الثقة</caption><thead><tr><th scope="col">الرقم</th><th scope="col">الفترة</th><th scope="col">مين نشره</th><th scope="col">الرابط</th><th scope="col">شو بيقيس</th><th scope="col">قديش واثقين فيه</th></tr></thead>
+<div class="wrap"><table><colgroup><col style="width:14%"><col style="width:13%"><col style="width:17%"><col style="width:16%"><col style="width:24%"><col style="width:16%"></colgroup><caption class="sr-only">أرقام المعابر البرية وسلة الغذاء والأجر بفتراتها ومصادرها وأوسمة الثقة</caption><thead><tr><th scope="col">الرقم</th><th scope="col">الفترة</th><th scope="col">مين نشره</th><th scope="col">الرابط</th><th scope="col">شو بيقيس</th><th scope="col">قديش واثقين فيه</th></tr></thead>
 <tbody><tr data-project="crossings" data-conf="c-exact" data-search="
 6,833,104 حركة8 كانون الأول 2024 – آخر آب 2025
 الهيئة العامة للمنافذ والجمارك، نقلاً عبر Yalla Syria News
@@ -1021,9 +1024,9 @@ scpr-syria.org ↗
 <div id="empty" class="state" role="status" hidden><h2>ما في رقم بيطابق هالفلترة</h2><p>مو معناها الرقم صفر ولا إنو ما في بيانات: تركيبة المشروع ووسم الثقة وكلمة البحث الحالية ما إلها صفوف بهالجدول. جرّب تمسح كلمة البحث، أو اختار «كل أوسمة الثقة»، أو ارجع للكل — وتذكّر إنو أوسمة المعابر غير أوسمة السلة، ففلتر وسم من مشروع مع مشروع تاني بيعطي صفر دايماً.</p><button id="reset" type="button">رجّع كل الأرقام</button></div>
 <p class="note"><b>حدود صريحة:</b> بنصف 2026 الأول القادمون والمغادرون بيجمعوا 7,074,000 بينما المجموع المنشور 7,069,000، فرق 5,000 غير مفسّر بالمصدر. والصفوف المشتقة عمود ناشرها يعني مصدر أرقامها المدخلة، مو إنو الرقم المشتق منشور منه. أغلب روابط المعابر نقلٌ عن الهيئة مو نصّها الأصلي، ومنشورات التواصل ممكن تتعدّل أو تنحذف. صفوف كانون الثاني – تشرين الأول 2026 عليها تحفّظ جنسية: تصريح تشرين الثاني 2026 بيحكي عن «مواطنين سوريين»، بينما تفصيل نصف 2026 الأول شكله شامل كل الجنسيات ظاهرياً، فتعريف الجنسية غير محسوم وما بينطرح النصف الأول منها. فجوة مرآة جابر/نصيب (نحو أربعة أضعاف) مو محسومة. وفحص أطنان التصدير لكل شاحنة <b>فاشل</b>، مو بس مو محسوم: نحو 35.9 طن/شاحنة بسنة 2025 ونحو 44.5 بفترة 8 كانون الأول 2024 – آخر آب 2025، فوق حمولة قانونية معتادة، مقابل استيراد نحو 21.6–22.5 وترانزيت نحو 25.9 — يا عدّ شاحنات التصدير جزئي يا الأطنان أوسع نطاقاً، فما مننشر نسبة أطنان/شاحنة ولا مقارنة كفاءة بين الاتجاهين. بسلة الغذاء، أيام العمل والنسب مشتقة حسابياً ومو موثّقة من النشرة؛ تحذير الترحيل بيخص مكوّن غذاء حزيران وتموز 2026 والسلة الكاملة بنفس الشهرين (26,551 و26,069) وأيامها (26.8) وتغطيتها (47% و48%) لأنها بتشمل المكوّن نفسه، مو الحد الأدنى ولا الأجر؛ ورقم أيلول 42,575 من موجز WFP القطري بتشرين الأول 2026، مو من نشرة أسعار السوق؛ وخط فقر SCPR المدقع تعريف تالت محطوط سياقاً منفصلاً، مو بديلاً عن السلة؛ واستبعاد أيلول 2026 بيخص سلة أيلول بس؛ وما حطينا حداً أدنى لأيلول لأنو ما لقينا نشرة أيلول بتحتويه؛ وسلة JMMI لأسرة من ستة ما بتتقارن بسلة WFP لأسرة من خمسة. الأجر حدّ قانوني أو يومي لمعيل واحد والسلة لأسرة كاملة، فهاد الجدول ما بيقول شي عن الفقر أو الجوع.</p>
 </main><script>
-let proj='all';const rows=[...document.querySelectorAll('tbody tr')];
-function apply(){const c=document.getElementById('conf').value,q=document.getElementById('q').value.trim();let n=0;
-rows.forEach(r=>{const ok=(proj==='all'||r.dataset.project===proj)&&(c==='all'||r.dataset.conf===c)&&(!q||r.dataset.search.includes(q));r.style.display=ok?'':'none';if(ok)n++});
+let proj='all';const rows=[...document.querySelectorAll('tbody tr')];const norm=t=>t.toLowerCase().replace(/[\u064b-\u0652\u0640]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٬]/g,'');rows.forEach(r=>r._s=norm(r.dataset.search));const fh=()=>document.documentElement.style.setProperty('--fh',document.querySelector('.filters').offsetHeight+'px');new ResizeObserver(fh).observe(document.querySelector('.filters'));fh();
+function apply(){const c=document.getElementById('conf').value,q=norm(document.getElementById('q').value.trim());let n=0;
+rows.forEach(r=>{const ok=(proj==='all'||r.dataset.project===proj)&&(c==='all'||r.dataset.conf===c)&&(!q||r._s.includes(q));r.style.display=ok?'':'none';if(ok)n++});
 document.getElementById('count').textContent='عم يبين '+n+' من '+rows.length+' رقم';document.getElementById('empty').hidden=n!==0;}
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{proj=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));apply()});
 document.getElementById('conf').onchange=apply;document.getElementById('q').oninput=apply;document.getElementById('reset').onclick=()=>{proj='all';document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='all'));document.getElementById('conf').value='all';document.getElementById('q').value='';apply();document.getElementById('q').focus()};apply();
